@@ -22,8 +22,7 @@ In non-interactive mode, package manager must be provided by flag or env var.
 - Intro output uses 1-3 lines:
   - flag-driven runs show a compact scaffold summary
   - interactive runs show a short prompt-oriented welcome
-- Update notifications are compact one-liners with current/latest versions and
-  install commands.
+- Update notifications are compact one-liners with current/latest versions and install commands.
 - Success output includes one signature copy line:
   - `Small scaffold. Big momentum.`
 

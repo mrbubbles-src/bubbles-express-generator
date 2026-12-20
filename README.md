@@ -132,8 +132,7 @@ Generated projects use a `src/` structure for both JS and TS templates.
 
 - `CORS_ORIGIN`: comma-separated CORS allowlist (dev defaults to localhost)
 - `TRUST_PROXY=1`: enables `app.set('trust proxy', 1)`
-- `NODE_ENV=development`: enables pretty-printed HTTP logs via `pino-pretty`;
-  production uses default logger transport settings.
+- `NODE_ENV=development`: enables pretty-printed HTTP logs via `pino-pretty`; production uses default logger transport settings.
 
 Non-interactive runs must include `--pm` or `BUBBLES_PM`.
 
@@ -145,8 +144,7 @@ Root project commands:
 - `npm run test`
 - `npm run dev`
 
-GitHub Actions CI (`.github/workflows/test.yml`) runs on `ubuntu-latest` with
-Node.js `22`, installs dependencies with `npm ci`, then runs:
+GitHub Actions CI (`.github/workflows/test.yml`) runs on `ubuntu-latest` with Node.js `22`, installs dependencies with `npm ci`, then runs:
 
 - `npm run lint`
 - `npm run test`
@@ -170,8 +168,7 @@ TypeScript templates use a Node-focused `tsconfig` profile tuned for Express API
 - `target: es2022` with `lib: ["ES2022"]`
 - stricter safety flags like `exactOptionalPropertyTypes` and `noUncheckedIndexedAccess`
 
-When Bun is selected in scaffolding, generated test scripts stay Vitest-based
-(`bunx vitest run` and `bunx vitest`) to match the template test suites.
+When Bun is selected in scaffolding, generated test scripts stay Vitest-based (`bunx vitest run` and `bunx vitest`) to match the template test suites.
 
 ## Safety behavior
 
@@ -214,8 +211,7 @@ If selected, files are copied to the generated project root from:
 - Open an issue for bugs or feature ideas.
 - Keep PRs focused and include tests for behavior changes.
 - Run `npm run lint` and `npm test` before opening a PR.
-- Keep JSDoc intent-first: explain purpose, usage, expected inputs, and return
-  behavior; avoid comments that only restate implementation.
+- Keep JSDoc intent-first: explain purpose, usage, expected inputs, and return behavior; avoid comments that only restate implementation.
 - See [documentation/project-docs/contributing.md](documentation/project-docs/contributing.md) for PR description guidelines.
 
 ## License and credits
