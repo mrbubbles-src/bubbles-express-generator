@@ -79,7 +79,7 @@ Success output names the project, language, database, enabled accounts, Docker c
 
 With **Database and Express server**, the summary shows `Docker (DB + server)` and the only command after changing directories is `docker compose up --build -d --wait`. The image build installs dependencies, and the server applies any PostgreSQL account migrations at startup.
 
-Piped output uses ordinary lines. Keep command examples copyable and avoid terminal control sequences in scripts. Check the wizard with `NO_COLOR=1`, a narrow terminal and Ctrl+C when changing the display. The README image shows the fast path.
+Piped output uses ordinary lines. Keep command examples copyable and avoid terminal control sequences in scripts. Check the wizard with `NO_COLOR=1`, a narrow terminal and Ctrl+C when changing the display. The [README demo](../../README.md) shows the interactive setup with PostgreSQL, Docker Compose and Node.js 24.
 
 Learning summaries name the stage and point to `GET http://127.0.0.1:3001/`. The PostgreSQL steps include generating and reviewing the migration before applying it.
 

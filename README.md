@@ -2,6 +2,13 @@
 
 Start an Express 5 API with JavaScript or TypeScript, npm or Bun. The default TypeScript project runs without a database, credentials or Docker. Add PostgreSQL or MongoDB for persistence. User accounts and Docker Compose are independent extras, both off by default.
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/images/bubbles-express.png">
+  <img src="assets/images/bubbles-express.gif" alt="The wizard creates orbit-api with TypeScript, PostgreSQL, npm and Node.js 24, then shows how to start both Express and the database with Docker Compose.">
+</picture>
+
+[Download the setup demo (MP4, 16 seconds)](assets/videos/bubbles-express.mp4?raw=true) · [View the final commands (PNG)](assets/images/bubbles-express.png)
+
 For teaching or practice, [learning mode](docs/guides/learning.md) starts at one of six stages, from a single GET route to a small CRUD API. To share your own project, use a [custom template](docs/guides/custom-templates.md). See the [documentation index](docs/README.md) for all guides.
 
 ## Installation
@@ -18,8 +25,6 @@ npm run dev
 ```
 
 Open [localhost:3001/health](http://localhost:3001/health) to check that the server responds. Add your first route in `src/app.ts`.
-
-![The generator creating a TypeScript API with npm and showing the next commands](assets/images/bubbles-express.png)
 
 To use the published package, run `npx bubbles-express-generator@latest` or `bunx --bun bubbles-express-generator@latest`. A global install with `npm install -g bubbles-express-generator` also provides the short command `bubbles-express`.
 
