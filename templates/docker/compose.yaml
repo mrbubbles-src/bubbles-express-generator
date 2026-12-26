@@ -1,0 +1,77 @@
+services:
+{{#dockerServer}}
+  server:
+    build: .
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    ports:
+      - "127.0.0.1:${PORT:-3001}:${PORT:-3001}"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:' + process.env.PORT + '/ready').then(r => process.exit(r.ok ? 0 : 1))"
+      interval: 3s
+      timeout: 3s
+      retries: 15
+    volumes:
+      - ./src:/app/src:ro
+      - ./tests:/app/tests:ro
+{{/dockerServer}}
+{{#server-pg}}
+      - ./drizzle:/app/drizzle
+{{/server-pg}}
+{{#dockerMigrate}}
+    command: ["sh", "-c", "{{pm}} run db:migrate && exec {{pm}} run dev"]
+{{/dockerMigrate}}
+{{#dockerServer}}
+    environment:
+      PORT: "${PORT:-3001}"
+{{/dockerServer}}
+{{#server-pg}}
+      DATABASE_URL: postgres://postgres:postgres@db:5432/app
+
+{{/server-pg}}
+{{#server-mongo}}
+      MONGO_DB_URI: mongodb://db:27017/app
+
+{{/server-mongo}}
+  db:
+{{#pg}}
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_PASSWORD: postgres
+{{/pg}}
+{{#mongo}}
+    image: mongo:8.0
+{{/mongo}}
+{{#docker-pg}}
+    ports:
+      - "127.0.0.1:5432:5432"
+{{/docker-pg}}
+{{#docker-mongo}}
+    ports:
+      - "127.0.0.1:27017:27017"
+{{/docker-mongo}}
+    volumes:
+{{#pg}}
+      - data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "app"]
+{{/pg}}
+{{#mongo}}
+      - data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand({ ping: 1 })"]
+{{/mongo}}
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  data:

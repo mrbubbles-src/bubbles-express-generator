@@ -1,25 +1,6 @@
-- Use Context7 MCP only when unsure or dealing with version-sensitive APIs.
-- Do not use MCPs for basic JS, refactors, or naming.
-- Add concise JSDoc comments that explain what the function or component is for, how to use it, what it expects, and what it returns — even if the implementation seems obvious.
-- Avoid comments that merely restate the function name or implementation.
-- Run `lint` script when checking for errors and report any errors exactly as shown.
-- Always update the documentation as necessary, even if not explicitly stated by the user.
-- Always update the changelog as necessary, even if not explicitly stated by the user.
-- Always update the README.md as necessary, even if not explicitly stated by the user.
-- Store project documentation under `documentation/project-docs/`; create folder if missing.
-- Split docs into focused files (e.g., `components.md`, `routes.md`, `dependencies.md`, `structure.md`).
-- Keep documentation human-readable and concise.
-- Align documentation with the current codebase.
-- Always update `CHANGELOG.md`.
-- Add anything to the documentation, you think will be highly beneficial to developers, newly coming into or coming back to the project. Do this always, even if not explicitly mentioned by the user.
-- Always updated and expand the documentation as necessary, even if not explicitly stated by the user, this includes updates to README.md.
-- README.md should include:
-  - Installation steps
-  - Usage examples
-  - Architecture and folder structure
-  - Configuration and env variables
-  - Testing instructions
-  - Contribution guidelines
-  - License and credits
-- If no `/documentation/project-docs/` folder exists, create it.
-- If no `CHANGELOG.md` file exists, create it.
+# Working on Bubbles' Express Generator
+
+- Keep CLI behavior in `cli/`, starter files in `templates/` and repository skills in `.agents/skills/`.
+- Preserve existing defaults, non-interactive usage and destination safeguards unless the intended change requires otherwise.
+- Run `npm run lint` and `npm test`. For template or packaging changes, run the affected packed starter checks with npm or Bun.
+- When a feature is complete, update the relevant [documentation](docs/README.md), README and changelog where appropriate.
