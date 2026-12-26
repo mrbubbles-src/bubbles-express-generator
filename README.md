@@ -15,7 +15,9 @@ For teaching or practice, [learning mode](docs/guides/learning.md) starts at one
 
 Use Node.js 22.18 or later in the 22.x line, 24.x or 26.x. Bun users also need Node for the development tools.
 
-To try this checkout before release, run these commands from the repository root.
+The examples below use version 2. Start the interactive wizard with `npx bubbles-express-generator@2` or `bunx --bun bubbles-express-generator@2`. A global install with `npm install -g bubbles-express-generator@2` also provides the short command `bubbles-express`.
+
+To try the generator from a checkout, run these commands from the repository root.
 
 ```sh
 npm ci
@@ -25,8 +27,6 @@ npm run dev
 ```
 
 Open [localhost:3001/health](http://localhost:3001/health) to check that the server responds. Add your first route in `src/app.ts`.
-
-To use the published package, run `npx bubbles-express-generator@latest` or `bunx --bun bubbles-express-generator@latest`. A global install with `npm install -g bubbles-express-generator` also provides the short command `bubbles-express`.
 
 ## Learning mode
 

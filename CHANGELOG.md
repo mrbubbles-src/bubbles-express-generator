@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-26
+
+### Upgrading from 1.x
+
+- Use Node.js 22.18+ within 22.x, 24.x or 26.x. Running the generator does not update existing projects.
+- The default starter is now HTTP-only. For a database-backed starter with user accounts, select PostgreSQL or MongoDB and enable **User accounts**, or pass `--pg --auth` or `--mongo --auth`.
+
 ### Added
 
 - Added Shellby to the standard and learning menus. Press `?` to toggle local tips for the highlighted choice without changing your selection.

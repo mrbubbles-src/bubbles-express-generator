@@ -17,3 +17,4 @@ Start with the [repository README](../README.md) for installation and examples. 
 2. [Dependencies](development/dependencies.md) explains the package fragments and version choices.
 3. [Testing](development/testing.md) covers fast checks, packed starters and disposable databases.
 4. [Contributing](development/contributing.md) describes local conventions and repository skills.
+5. [Publishing to npm](development/publishing.md) explains how to check a release archive and publish it from `main`.
