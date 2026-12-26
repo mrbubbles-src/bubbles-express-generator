@@ -23,6 +23,8 @@ The HTTP-only checks exercise production startup, native TypeScript and Bun's fi
 
 GitHub Actions runs the fast checks and the packed npm projects on Node 22.18, 24 and 26. The Bun job uses Node 26 for tooling. Both package managers check the generated `.nvmrc` against the real Node version and verify the installed Node types for TypeScript.
 
+The required GitHub check named `test` waits for both matrices. It passes only if all generator and starter jobs succeed, including the database checks described below.
+
 ## Packed learning checks
 
 Run `npm run test:learning -- npm` or `npm run test:learning -- bun` to install all 16 learning variants for that package manager. The checks run real HTTP requests for the first four stages, type-check TypeScript, verify missing configuration errors and generate PostgreSQL migrations.

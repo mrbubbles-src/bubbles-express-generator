@@ -47,3 +47,14 @@ jobs:
       - run: npm run test:starters -- ${{ matrix.pm }}
       - run: npm run test:learning -- ${{ matrix.pm }} --databases
         if: matrix.node == 24 || matrix.pm == 'bun'
+
+  # Keep the required status check on main stable across matrix changes.
+  test:
+    needs: [generator, starters]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every generator and starter job to pass
+        run: |
+          test "${{ needs.generator.result }}" = success
+          test "${{ needs.starters.result }}" = success
