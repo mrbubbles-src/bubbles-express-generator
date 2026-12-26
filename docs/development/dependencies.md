@@ -2,7 +2,7 @@
 
 ## CLI
 
-`@clack/prompts` provides selection, cancellation and progress. Node's standard library handles flags, file operations, terminal colors and installers. There is no update check on startup. Use `npx bubbles-express-generator@latest` for the published version.
+`@clack/prompts` provides prompts, formatting and progress. The built-in choice menus use its underlying `@clack/core` prompts directly so Shellby can react to `?` and redraw with the current selection. Node's standard library handles flags, file operations, terminal colors and installers. There is no update check on startup. Use `npx bubbles-express-generator@latest` for the published version.
 
 The generator uses ESLint 10 with `@eslint/js` and `globals`, and Vitest 5 for tests. Update the root manifest and lockfile together.
 

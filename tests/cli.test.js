@@ -100,6 +100,7 @@ describe.each(['npm', 'bun'])('%s projects', (pm) => {
       expect(result.stdout.includes(' · Auth')).toBe(auth);
       if (!docker) expect(result.stdout).not.toMatch(/docker|compose/i);
       expect(result.stdout).not.toContain('\x1b');
+      expect(result.stdout).not.toContain('Shellby');
 
       const files = fs.readdirSync(path.join(cwd, 'api'), { recursive: true });
       const has = (file) => files.includes(path.normalize(file));

@@ -4,6 +4,7 @@ import { styleText } from 'node:util';
 import * as p from '@clack/prompts';
 
 import { learningStages } from './learning.js';
+import { createMenu } from './menu.js';
 import { detectNode, nodeMajors, nodeTarget, resolveNode } from './node-version.js';
 import { databaseKeys, databases, databaseSteps, languages } from './options.js';
 
@@ -24,6 +25,8 @@ export function help() {
 Usage
   npx bubbles-express-generator [directory|.] [flags]
   bunx --bun bubbles-express-generator [directory|.] [flags]
+
+  Press ? in standard or learning menus to show or hide Shellby's tips.
 
 Flags
   -y, --yes          Fill missing choices (directory: backend), never overwrite
@@ -96,40 +99,59 @@ export async function askDirectory(suggestion) {
 }
 
 /** Offer a different release line only when requested or the local Node version is unsupported. */
-async function askNode(active) {
+async function askNode(menu, active) {
   const options = nodeMajors.map((major) => ({
     value: major,
     label: `Node.js ${major}`,
     hint: major === '22' ? '22.18 or newer' : undefined,
+    tip: `Write ${major} to .nvmrc. Run nvm install in the project to use that release line.`,
   }));
   if (active) {
-    options.unshift({ value: active.version, label: `Node.js ${active.version}`, hint: 'current' });
+    options.unshift({
+      value: active.version,
+      label: `Node.js ${active.version}`,
+      hint: 'current',
+      tip: `Pin your current Node.js version (${active.version}) in .nvmrc.`,
+    });
   }
-  return nodeTarget(await ask(p.select({ message: 'Node.js version', options })));
+  return nodeTarget(await ask(menu.select({ message: 'Node.js version', options })));
 }
 
 /** Choose which services Compose should start when Docker is enabled in Extras. */
-function askDocker() {
+function askDocker(menu, { db, pm }) {
+  const [start] = databaseSteps({ docker: 'server' });
+  const local = styleText('yellow', `${pm} run dev`);
   return ask(
-    p.select({
+    menu.select({
       message: 'What should run in Docker?',
       initialValue: 'database',
       options: [
-        { value: 'database', label: 'Database only', hint: 'run Express locally' },
-        { value: 'server', label: 'Database and Express server', hint: 'two containers' },
+        {
+          value: 'database',
+          label: 'Database only',
+          hint: 'run Express locally',
+          tip: `Docker runs ${databases[db]}.\nStart Express locally with ${local}.`,
+        },
+        {
+          value: 'server',
+          label: 'Database and Express server',
+          hint: 'two containers',
+          tip: `Start both containers with one command.\n${styleText('yellow', start)}`,
+        },
       ],
     }),
   );
 }
 
 /** Apply the selected features to the project and report whether to ask for a Node version. */
-async function askExtras(config, active) {
+async function askExtras(menu, config, active) {
   const extras = [];
   if (config.db !== 'no-db' && config.auth === undefined) {
     extras.push({
       value: 'auth',
       label: 'User accounts',
       hint: 'register, login, session, logout',
+      tip: 'Add sign-up and login routes with cookie sessions. Skip this if nobody needs to log in.',
     });
   }
   if (config.db !== 'no-db' && !config.docker) {
@@ -137,15 +159,27 @@ async function askExtras(config, active) {
       value: 'docker',
       label: 'Docker Compose',
       hint: `local ${databases[config.db]}, optional server`,
+      tip: 'Next, choose whether Docker runs just the database or also the Express server.',
     });
   }
-  if (!config.agents) extras.push({ value: 'agents', label: 'AGENTS.md' });
+  if (!config.agents) {
+    extras.push({
+      value: 'agents',
+      label: 'AGENTS.md',
+      tip: 'Add a file with just a heading for your own coding assistant instructions.',
+    });
+  }
   if (active && config.node === undefined) {
-    extras.push({ value: 'node', label: 'Change Node.js', hint: `using ${active.version}` });
+    extras.push({
+      value: 'node',
+      label: 'Change Node.js',
+      hint: `using ${active.version}`,
+      tip: 'Choose a different Node.js target for this project. Your local install stays unchanged.',
+    });
   }
   if (!extras.length) return false;
   const selected = await ask(
-    p.multiselect({
+    menu.multiselect({
       message: 'Extras',
       options: extras,
       required: false,
@@ -155,19 +189,33 @@ async function askExtras(config, active) {
   for (const value of selected) {
     if (value !== 'node' && value !== 'docker') config[value] = true;
   }
-  if (selected.includes('docker')) config.docker = await askDocker();
+  if (selected.includes('docker')) config.docker = await askDocker(menu, config);
   return selected.includes('node');
 }
 
 /** Limit the database prompt to working combinations before resolving the project. */
-function askDatabase(required) {
+function askDatabase(menu, { learning, auth, docker }) {
+  const required = learning || auth || docker;
+  function setup(db) {
+    if (learning) return `Set ${databaseKeys[db]} in .env.`;
+    return docker ? 'Compose will run the database.' : 'You can add Docker in Extras.';
+  }
+  const tips = {
+    'no-db':
+      auth === false
+        ? 'Want Docker in Extras? Choose PostgreSQL or MongoDB first.'
+        : 'Want Docker or user accounts in Extras? Choose PostgreSQL or MongoDB first.',
+    pg: `Choose this for SQL tables and migrations. ${setup('pg')}`,
+    mongo: `Choose this for document storage. ${setup('mongo')}`,
+  };
   const options = Object.entries(databases).map(([value, label]) => ({
     value,
     label,
     hint: { 'no-db': 'start immediately', pg: 'Drizzle ORM', mongo: 'Mongoose' }[value],
+    tip: tips[value],
   }));
   return ask(
-    p.select({
+    menu.select({
       message: 'Database',
       options: options.filter(({ value }) => !required || value !== 'no-db'),
     }),
@@ -186,6 +234,7 @@ function withRuntime(config, node, active) {
 
 /** Ask only for the missing lesson choices. Never guess which database to connect to. */
 async function configureLearning(options, installed, pm) {
+  const menu = createMenu();
   const interactive = !options.yes && isInteractive();
   const choices = learningStages.filter(
     (stage) => !options.db || Boolean(stage.database) === (options.db !== 'no-db'),
@@ -217,9 +266,9 @@ async function configureLearning(options, installed, pm) {
     project ??= await askDirectory('backend');
     if (!stage) {
       const selected = await ask(
-        p.select({
+        menu.select({
           message: 'What should already work?',
-          options: choices,
+          options: choices.map((stage) => ({ ...stage, tip: stage.exercise })),
           initialValue: choices[0].value,
         }),
       );
@@ -230,7 +279,7 @@ async function configureLearning(options, installed, pm) {
   if (stage.database && !db) {
     if (!interactive)
       throw new Error(`--preset ${stage.value} needs a database. Add --pg or --mongo.`);
-    db = await askDatabase(true);
+    db = await askDatabase(menu, options);
   }
   const config = {
     ...options,
@@ -240,7 +289,7 @@ async function configureLearning(options, installed, pm) {
     db: db ?? 'no-db',
     pm,
   };
-  return withRuntime(config, node ?? (await askNode(active)), active);
+  return withRuntime(config, node ?? (await askNode(menu, active)), active);
 }
 
 /** Resolve missing stack choices, skipping all optional prompts for complete commands. */
@@ -272,24 +321,46 @@ export async function configure(options, installed = detectNode()) {
   if (isInteractive()) p.intro(brand);
   const config = { ...options };
   if (wizard) {
+    const menu = createMenu();
     config.project ??= await askDirectory(defaults.project);
     config.language ??= await ask(
-      p.select({
+      menu.select({
         message: 'Language',
-        options: Object.entries(languages).map(([value, label]) => ({ value, label })),
+        options: [
+          {
+            value: 'ts',
+            label: languages.ts,
+            tip: 'Catch type errors before you run the server with the typecheck script.',
+          },
+          {
+            value: 'js',
+            label: languages.js,
+            tip: 'Write plain JavaScript with ES modules. No TypeScript setup needed.',
+          },
+        ],
       }),
     );
-    config.db ??= await askDatabase(databaseExtra);
+    config.db ??= await askDatabase(menu, config);
     config.pm ??= await ask(
-      p.select({
+      menu.select({
         message: 'Package manager',
         initialValue: defaults.pm,
-        options: [{ value: 'npm' }, { value: 'bun', label: 'Bun' }],
+        options: [
+          {
+            value: 'npm',
+            tip: 'npm comes with Node.js. Use npm run dev to start the local server.',
+          },
+          {
+            value: 'bun',
+            label: 'Bun',
+            tip: 'Use Bun to install packages and run the local server with bun run dev.',
+          },
+        ],
       }),
     );
 
-    const changeNode = await askExtras(config, active);
-    if (!node || changeNode) node = await askNode(active);
+    const changeNode = await askExtras(menu, config, active);
+    if (!node || changeNode) node = await askNode(menu, active);
   } else {
     for (const [key, value] of Object.entries(defaults)) config[key] ??= value;
   }

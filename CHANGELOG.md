@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
+- Added Shellby to the standard and learning menus. Press `?` to toggle local tips for the highlighted choice without changing your selection.
 - Added `--template` for local and GitHub projects, `--check` for read-only inspection, and optional user-managed registries with `--item` and local aliases. Custom mode never installs dependencies or runs template scripts.
 - Documented the [template format](docs/contracts/custom-templates.md), [sharing and review process](docs/guides/custom-templates.md) and an example collection. There is no official registry. Structural validation cannot guarantee the safety of third-party code.
 - Added automatic detection of the active Node.js version, optional selection through Extras or `--node`, and matching `.nvmrc`, engine and TypeScript declaration versions.

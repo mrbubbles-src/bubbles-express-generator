@@ -6,6 +6,7 @@
 - `cli/options.js` parses the argument list, checks mutually exclusive flags and applies environment defaults.
 - `cli/node-version.js` detects Node and maps supported releases to engine ranges and versioned types.
 - `cli/ui.js` handles prompts, conflict confirmations, progress and next steps.
+- `cli/menu.js` handles the built-in choice menus and keeps the tip toggle local to one wizard. `cli/shellby.js` renders the current tip as text or alongside the pixel portrait.
 - `cli/project.js` checks destinations, writes the completed files and invokes the package manager.
 - `cli/templates.js` builds the common package metadata, selects a renderer and returns a complete in-memory project before writing anything.
 - `cli/layers.js` reads trusted built-in files, expands sections and merges package fragments.

@@ -10,6 +10,7 @@ import { chooseTarget, writeProject } from '../cli/project.js';
 import { Cancelled, configure, resolveConflict } from '../cli/ui.js';
 
 vi.mock('node:process', () => ({ stdin: { isTTY: true }, stdout: { isTTY: true } }));
+vi.mock('../cli/menu.js', () => ({ createMenu: () => p }));
 vi.mock('@clack/prompts', () => ({
   unicode: true,
   text: vi.fn(),
@@ -32,6 +33,7 @@ describe('learning wizard', () => {
     const question = p.select.mock.calls[0][0];
     expect(question.message).toBe('What should already work?');
     expect(question.initialValue).toBe('minimal');
+    for (const stage of question.options) expect(stage.tip).toBe(stage.exercise);
     expect(question.options.map((s) => s.value)).toEqual([
       'minimal',
       'http',
@@ -59,6 +61,10 @@ describe('learning wizard', () => {
       'Node.js version',
     ]);
     expect(p.select.mock.calls[1][0].options.map((s) => s.value)).toEqual(['pg', 'mongo']);
+    const [pg, mongo] = p.select.mock.calls[1][0].options;
+    expect(pg.tip).toContain('DATABASE_URL');
+    expect(mongo.tip).toContain('MONGO_DB_URI');
+    expect(pg.tip + mongo.tip).not.toMatch(/Docker|Extras/);
     expect(config).toMatchObject({ preset: 'crud', language: 'ts', db: 'pg', switchNode: true });
     expect(p.multiselect).not.toHaveBeenCalled();
   });
@@ -107,7 +113,11 @@ describe('interactive setup', () => {
       initialValues: [],
       options: expect.arrayContaining([
         expect.objectContaining({ value: 'auth', label: 'User accounts' }),
-        { value: 'docker', label: 'Docker Compose', hint: 'local MongoDB, optional server' },
+        expect.objectContaining({
+          value: 'docker',
+          label: 'Docker Compose',
+          hint: 'local MongoDB, optional server',
+        }),
       ]),
     });
     expect(config).toMatchObject({
@@ -167,6 +177,7 @@ describe('interactive setup', () => {
     p.multiselect.mockResolvedValueOnce(['docker']);
     const config = await configure(parseOptions(['api', '--ts', '--no-auth', '--pm=npm'], {}));
     expect(config).toMatchObject({ db: 'pg', auth: false, docker: 'database' });
+    expect(p.select.mock.calls[0][0].options[0].tip).not.toContain('user accounts');
     expect(p.multiselect).toHaveBeenCalledTimes(1);
     const { initialValues, options } = p.multiselect.mock.calls[0][0];
     expect(initialValues).toEqual([]);
@@ -174,6 +185,16 @@ describe('interactive setup', () => {
       value: 'docker',
       hint: 'local PostgreSQL, optional server',
     });
+  });
+
+  it('uses the selected database and package manager in Docker tips', async () => {
+    p.select.mockResolvedValueOnce('mongo').mockResolvedValueOnce('database');
+    p.multiselect.mockResolvedValueOnce(['docker']);
+    await configure(parseOptions(['api', '--ts', '--pm=bun'], {}), '24.6.1');
+    const [local, both] = p.select.mock.calls[1][0].options;
+    expect(local.tip).toContain('MongoDB');
+    expect(local.tip).toContain('bun run dev');
+    expect(both.tip).toContain('docker compose up --build -d --wait');
   });
 
   it('keeps --auth enabled and offers only databases that support accounts', async () => {

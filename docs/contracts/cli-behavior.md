@@ -1,5 +1,13 @@
 # CLI behavior
 
+## Shellby tips
+
+Press `?` in a standard or learning choice menu to show a tip for the highlighted option. The arrow keys update the tip, Space still toggles extras and Enter confirms. Press `?` again to hide the tip. Tips start hidden on each run. They use local text, including the exercises from the learning presets.
+
+The shortcut matches the typed question mark, so it works with Shift + / on US QWERTY and Shift + ß on German QWERTZ. Text fields accept `?` as input. Custom templates, conflict prompts and unattended runs have no Shellby shortcut.
+
+The portrait needs Unicode, 256 colors and enough room for five extra rows. Smaller terminals get a compact tip. With `NO_COLOR=1`, `TERM=dumb` or `ACCESSIBLE=1` the tip uses a plain text label.
+
 ## Standard choices
 
 Interactive runs ask for a project directory, language, database and package manager, skipping values already supplied. The extras prompt combines optional instructions, Node.js selection and, for database projects, user accounts and Docker Compose. Press Space to toggle a selection. Fully specified commands skip optional questions. Use `--agents` to request an instruction file in scripts.

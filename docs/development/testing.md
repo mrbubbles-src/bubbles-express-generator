@@ -6,6 +6,7 @@ Install the root lockfile with `npm ci`, then run `npm run lint` and `npm test`.
 
 - `tests/cli.test.js` runs the real CLI in isolated temporary directories. It checks all 52 combinations of language, database, accounts, Docker and package manager, plus secrets, optional files, paths, flags and installer failures.
 - `tests/ui.test.js` drives wizard choices and directory conflicts through mocked terminal prompts. It checks that all extras start unchecked, only the Docker selection triggers the service question, the database alone is preselected and cancellation and overwrite confirmation preserve existing work.
+- `tests/menu.test.js` sends keystrokes to real Clack prompts over isolated streams. It covers the Shellby shortcut, cursor movement, cancellation, visibility across questions and the compact and plain text fallbacks.
 - `tests/learning.test.js` checks the exact file list, dependency set and stage boundaries across 32 learning variants. Four stages use no database and two stages support two databases each. Both languages and both package managers are covered.
 - `tests/custom.test.js` checks the documented example, metadata, size and path limits, destination protection, local aliases and binary copying. Marker scripts and fake installers detect accidental execution with `--check`, ordinary copies and `-y`.
 - `tests/github.test.js` uses local Git data API fixtures for pinned checks, cancellation, private access, redirects, rate limits, incomplete responses and parity with local files. It never reaches a real repository or requires credentials.
