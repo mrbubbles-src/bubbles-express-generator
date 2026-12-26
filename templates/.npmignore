@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+node_modules/
+coverage/
+dist/
+package-lock.json
+bun.lock
+bun.lockb
+.DS_Store

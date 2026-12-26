@@ -1,0 +1,15 @@
+{
+  "scripts": {
+    "dev": "node --watch src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --enable-source-maps dist/server.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^{{nodeTypes}}",
+    "@types/supertest": "^7.2.1",
+    "typescript": "^7.1.2"
+  }
+}

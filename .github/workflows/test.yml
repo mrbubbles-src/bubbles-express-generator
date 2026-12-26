@@ -1,4 +1,4 @@
-name: Run generator test
+name: Test generator and starters
 
 on:
   push:
@@ -6,25 +6,44 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
-  test:
+  generator:
     runs-on: ubuntu-latest
-
+    strategy:
+      matrix:
+        node: [22.18.0, 24, 26]
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Use Node.js 22
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: ${{ matrix.node }}
           cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
 
-      - name: Install root dependencies
-        run: npm ci
-
-      - name: Lint project
-        run: npm run lint
-
-      - name: Run CLI tests
-        run: npm run test
+  starters:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22.18.0, 24, 26]
+        pm: [npm]
+        include:
+          - node: 26
+            pm: bun
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - uses: oven-sh/setup-bun@v2
+        if: matrix.pm == 'bun'
+        with:
+          bun-version: latest
+      - run: npm run test:starters -- ${{ matrix.pm }}
+      - run: npm run test:learning -- ${{ matrix.pm }} --databases
+        if: matrix.node == 24 || matrix.pm == 'bun'

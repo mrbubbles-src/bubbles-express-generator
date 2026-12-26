@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "templates": [
+    { "name": "notes", "path": "notes", "description": "A small Express API for notes" }
+  ]
+}

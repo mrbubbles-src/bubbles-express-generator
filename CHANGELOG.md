@@ -6,7 +6,34 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
+- Added `--template` for local and GitHub projects, `--check` for read-only inspection, and optional user-managed registries with `--item` and local aliases. Custom mode never installs dependencies or runs template scripts.
+- Documented the [template format](docs/contracts/custom-templates.md), [sharing and review process](docs/guides/custom-templates.md) and an example collection. There is no official registry. Structural validation cannot guarantee the safety of third-party code.
+- Added automatic detection of the active Node.js version, optional selection through Extras or `--node`, and matching `.nvmrc`, engine and TypeScript declaration versions.
+- Added an HTTP-only starter for both languages, `-y` for fast defaults and `--agents` for scripted setup.
+- Added `--learning` and six progressive `--preset` choices for local Express lessons in JavaScript and TypeScript, with MongoDB or PostgreSQL for persistence.
+- Added tests for 32 learning configurations and packed lessons with optional database integration checks.
+- Made user accounts optional through **Extras → User accounts** or `--auth`. Database projects omit account routes, models, secrets, migrations and dependencies by default. Existing `--no-auth` commands still work.
+- Added **Extras → Docker Compose** with a choice between the database alone (`--docker`) and two containers for the database and Express (`--docker-server`). Docker stays off by default.
+- Added a development server image that uses the selected Node.js version, installs dependencies during the build, reloads source changes and applies PostgreSQL account migrations on startup.
+- Added a project-specific README, unique development secrets for accounts and a PostgreSQL migration for the generated users table.
+- Added session lookup and logout, request IDs, configurable log levels and bounded HTTP shutdown before database disconnect.
+- Added CLI tests across all 52 profiles and checks that install and build projects from a local npm archive with npm and Bun.
+- Added repository skills for writing commits, issues and pull requests. Tests check that they stay out of the npm package and generated projects.
+
 ### Changed
+
+- Moved the project guides to [docs](docs/README.md) and consolidated project rules in `AGENTS.md`. The optional starter file contains only a heading. The deprecated `--claude` flag now selects `AGENTS.md`.
+- Refreshed the terminal wizard with Clack, grouped extras, timed installation feedback and ordered next steps. Replaced automatic update checks with `--version` and documented the published package name.
+- Updated the generator and starter dependencies, including TypeScript 7.1.2, Express 5.3, Vitest 5 and ESLint 10. Supported Node versions are 22.18+ within 22.x, 24.x and 26.x.
+- Consolidated duplicated starters into shared files and optional features. Generated apps use native watch mode, Oxlint and Zod. TypeScript builds emit the server to `dist/server.js`.
+- Simplified account persistence and validation. Sign-in cookies now last seven days. Usernames and emails are unique, and unused role and verification fields have been removed from the starter schema.
+
+### Fixed
+
+- Preserved `.gitignore` in packaged projects, refused unattended overwrites and kept existing `.git` metadata.
+- Reported invalid input and installation failures with nonzero exit codes. Retry commands now use the full target path and correct command order.
+- Excluded cookies, headers, query strings and bodies from automatic request logs and kept internal error messages out of API responses.
+- Checked the PostgreSQL account schema before accepting requests and made Ctrl+C stop Bun's development watcher after shutdown.
 
 ## [1.2.1] - 2026-02-21
 
