@@ -61,7 +61,7 @@ Use a major to follow its latest patches in your version manager, or provide a f
 
 When running Express locally, npm installation is deferred if the active version differs from the requested major or exact release. Select the target with your own version manager in the generated directory, then run `npm install`. The CLI shows the equivalent commands for nvm. With `--docker-server`, the Dockerfile uses the chosen Node version. The generator never changes your global Node installation.
 
-When launched under Bun, the CLI runs `node --version` from PATH for the toolchain. Bun still installs packages and runs the app. If Node is missing, the wizard offers a selection. An unattended Bun project defaults to Node 26 for tooling. An explicit `--node current` requires a supported installation.
+When launched under Bun, the CLI runs `node --version` from PATH for the toolchain, skipping the temporary `node` command that `bunx --bun` puts first. Bun still installs packages and runs the app. If Node is missing, the wizard offers a selection. An unattended Bun project defaults to Node 26 for tooling. An explicit `--node current` requires a supported installation.
 
 ## Existing work
 

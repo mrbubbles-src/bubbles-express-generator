@@ -31,6 +31,7 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- Fixed `bunx --bun` mistaking Bun's temporary `node` command for the active Node.js installation. The default and `--node current` now follow the local Node version.
 - Recorded an explicit npm denial for `fsevents` install scripts in the generator, standard npm starters and PostgreSQL lessons using npm. This resolves the macOS review warning without approving any scripts.
 - Preserved `.gitignore` in packaged projects, refused unattended overwrites and kept existing `.git` metadata.
 - Reported invalid input and installation failures with nonzero exit codes. Retry commands now use the full target path and correct command order.

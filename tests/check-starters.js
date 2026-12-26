@@ -93,6 +93,22 @@ async function checkStarters(temp) {
   const cli = installCli(temp);
   checkCustom(temp, cli);
 
+  if (pm === 'bun') {
+    const tool = path.join(temp, 'tool');
+    run(tool, 'bunx', [
+      '--no-install',
+      '--bun',
+      'bubbles-express-generator',
+      'probe',
+      '--node',
+      'current',
+      '--skip-install',
+      '-y',
+    ]);
+    const pinned = readFileSync(path.join(tool, 'probe', '.nvmrc'), 'utf8').trim();
+    assert.equal(pinned, process.versions.node);
+  }
+
   for (const language of ['js', 'ts']) {
     for (const db of ['no-db', 'mongo', 'pg']) {
       for (const auth of db === 'no-db' ? [false] : [false, true]) {

@@ -1,4 +1,5 @@
 import { spawnSync } from 'node:child_process';
+import { delimiter } from 'node:path';
 
 // Node 22.18 enabled TypeScript stripping by default. Keep the declarations on the same major.
 const releases = {
@@ -12,7 +13,18 @@ export const nodeMajors = Object.keys(releases).reverse();
 /** Read the real Node version. Bun reports its own compatibility level in process.versions.node. */
 export function detectNode() {
   if (!process.versions.bun) return process.versions.node;
-  const result = spawnSync('node', ['--version'], { encoding: 'utf8', timeout: 3000 });
+  // bunx --bun prepends its own node shim and puts that directory in npm_node_execpath.
+  // Ignore it only for the version probe and keep the user's Node version manager in PATH.
+  const search = (process.env.PATH ?? '')
+    .split(delimiter)
+    .filter((dir) => dir && dir !== process.env.npm_node_execpath)
+    .join(delimiter);
+  if (!search) return undefined;
+  const result = spawnSync('node', ['--version'], {
+    env: { ...process.env, PATH: search },
+    encoding: 'utf8',
+    timeout: 3000,
+  });
   return result.status === 0 ? result.stdout.trim().replace(/^v/, '') : undefined;
 }
 
