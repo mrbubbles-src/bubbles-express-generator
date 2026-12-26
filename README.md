@@ -4,10 +4,10 @@ Start an Express 5 API with JavaScript or TypeScript, npm or Bun. The default Ty
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/images/bubbles-express.png">
-  <img src="assets/images/bubbles-express.gif" alt="The wizard creates orbit-api with TypeScript, PostgreSQL, npm and Node.js 24, then shows how to start both Express and the database with Docker Compose.">
+  <img src="assets/images/bubbles-express.gif" alt="In the wizard, pressing ? shows Shellby’s tips for running PostgreSQL alone or with Express in Docker. The demo creates orbit-api with TypeScript, npm and Node.js 24 and shows the command to start both containers.">
 </picture>
 
-[Download the setup demo (MP4, 16 seconds)](assets/videos/bubbles-express.mp4?raw=true) · [View the final commands (PNG)](assets/images/bubbles-express.png)
+[Download the setup demo (MP4, 22 seconds)](assets/videos/bubbles-express.mp4?raw=true) · [View the final commands (PNG)](assets/images/bubbles-express.png)
 
 For teaching or practice, [learning mode](docs/guides/learning.md) starts at one of six stages, from a single GET route to a small CRUD API. To share your own project, use a [custom template](docs/guides/custom-templates.md). See the [documentation index](docs/README.md) for all guides.
 
@@ -83,6 +83,8 @@ bunx --bun bubbles-express-generator my-api --ts --mongo --auth --pm bun --skip-
 ```
 
 The wizard asks only for missing choices. Use the arrow keys to navigate, Space to toggle extras and Enter to confirm. A complete command skips the wizard. `-y` fills in missing choices and never authorizes an overwrite.
+
+Press `?` in a standard or learning menu to ask **Shellby** about the highlighted choice. Move the cursor to see another tip, or press `?` again to hide the tips. Use the key combination that types a question mark on your keyboard, such as Shift + / on US QWERTY or Shift + ß on German QWERTZ.
 
 | Option | Effect |
 | --- | --- |
