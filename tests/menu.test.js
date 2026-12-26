@@ -21,7 +21,8 @@ function terminal(columns = 80, rows = 24) {
   const menu = createMenu({ input, output });
   function read(key) {
     if (key) input.write(key);
-    return stripVTControlCharacters(output.read()?.toString() ?? '');
+    // Clack can write a single frame in multiple chunks. Read the entire buffer.
+    return stripVTControlCharacters(output.read(output.readableLength)?.toString() ?? '');
   }
   return { menu, read, output };
 }
