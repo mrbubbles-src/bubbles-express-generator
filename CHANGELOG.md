@@ -30,6 +30,7 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- Recorded an explicit npm denial for `fsevents` install scripts in the generator, standard npm starters and PostgreSQL lessons using npm. This resolves the macOS review warning without approving any scripts.
 - Preserved `.gitignore` in packaged projects, refused unattended overwrites and kept existing `.git` metadata.
 - Reported invalid input and installation failures with nonzero exit codes. Retry commands now use the full target path and correct command order.
 - Excluded cookies, headers, query strings and bodies from automatic request logs and kept internal error messages out of API responses.

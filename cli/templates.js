@@ -35,6 +35,13 @@ export async function renderProject(target, config) {
   };
   if (config.learning) await addLearning(files, manifest, config);
   else await addStandard(files, manifest, config);
+
+  // Vite and tsx bring in fsevents, which ships a prebuilt macOS binary.
+  const tools = manifest.devDependencies;
+  if (config.pm === 'npm' && (tools?.vitest || tools?.['drizzle-kit'])) {
+    manifest.allowScripts = { fsevents: false };
+  }
+
   files.set('.nvmrc', config.node.version + '\n');
   files.set('package.json', JSON.stringify(manifest, null, 2) + '\n');
   return files;

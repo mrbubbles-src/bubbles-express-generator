@@ -6,6 +6,10 @@
 
 The generator uses ESLint 10 with `@eslint/js` and `globals`, and Vitest 5 for tests. Update the root manifest and lockfile together.
 
+## Optional macOS file watcher
+
+Vite (via Vitest) and tsx (via Drizzle Kit) can pull in `fsevents` on macOS. npm metadata flags an install script for `fsevents@2.3.3`, but the published archive already contains a universal `fsevents.node` binary and no install hook. The generator and affected npm starters record `"allowScripts": { "fsevents": false }`. This keeps the watcher available without granting permission to run install scripts. npm 11 reports script reviews, while npm 12 enforces the policy by default. Review other packages separately and recheck the binary when upgrading `fsevents`.
+
 ## Learning projects
 
 The first four stages use Express alone at runtime. TypeScript adds the compiler and matching declarations for Node and Express. Database and CRUD projects add either Mongoose or Drizzle ORM with Postgres.js and Drizzle Kit. The generator reads these versions from the same package fragments as the standard starters.

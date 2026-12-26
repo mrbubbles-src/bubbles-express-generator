@@ -60,5 +60,8 @@
   "files": [
     "cli",
     "templates"
-  ]
+  ],
+  "allowScripts": {
+    "fsevents": false
+  }
 }

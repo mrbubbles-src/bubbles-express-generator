@@ -71,6 +71,11 @@ function checkServerContainer({ db, pm, auth, key, language }) {
   expect(read('api/README.md')).not.toContain('nvm install');
 }
 
+it('records an explicit denial for the generator’s optional macOS watcher', () => {
+  const pkg = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  expect(pkg.allowScripts.fsevents).toBe(false);
+});
+
 describe.each(['npm', 'bun'])('%s projects', (pm) => {
   describe.each(['js', 'ts'])('%s', (language) => {
     it.each(profiles)('assembles %s with auth=%s and docker=%s', (db, auth, docker) => {
@@ -102,6 +107,7 @@ describe.each(['npm', 'bun'])('%s projects', (pm) => {
       const { scripts, dependencies, devDependencies } = pkg;
       expect(pkg.name).toBe('api');
       expect(pkg.private).toBe(true);
+      expect(pkg.allowScripts).toEqual(pm === 'npm' ? { fsevents: false } : undefined);
       expect(read('api/.nvmrc')).toBe(process.versions.node + '\n');
       expect(pkg.engines.node).toMatch(`^${currentMajor}.`);
       expect(read('api/README.md')).toContain(`Node.js ${process.versions.node}`);

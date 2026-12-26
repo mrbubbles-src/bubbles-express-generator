@@ -60,6 +60,7 @@ describe('learning projects', () => {
       expect([...files.keys()].sort()).toEqual(expected.sort());
       expect(files.get('.nvmrc')).toBe('24.6.1\n');
       expect(pkg.name).toBe('my-notes');
+      expect(pkg.allowScripts).toEqual(pm === 'npm' && pg ? { fsevents: false } : undefined);
       expect(pkg.engines.node).toBe('^24.0.0');
       expect(pkg.scripts.start).toBe(`${runtime} ${entry}`);
       expect(pkg.scripts.dev).toBe(`${runtime} --watch ${entry}`);
